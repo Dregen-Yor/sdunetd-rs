@@ -88,13 +88,10 @@ sha256sum -c checksums-sha256.txt 2>&1 | grep sdunetd
 ### 运行
 
 ```bash
-# 守护进程模式（默认，持续保活）
-./sdunetd -c config.json
-
 # 单次登录
 ./sdunetd -c config.json login
 
-# 仅在离线时登录
+# 仅在离线时登录（已在线则跳过）
 ./sdunetd -c config.json try-login
 
 # 登出
@@ -103,76 +100,8 @@ sha256sum -c checksums-sha256.txt 2>&1 | grep sdunetd
 # 探测 NAT 后的真实 IP
 ./sdunetd -c config.json detect-ip
 
-# 无时间戳日志（适合 systemd）
-./sdunetd -c config.json -m
-
 # 详细日志
 ./sdunetd -c config.json -v
-```
-
----
-
-## 系统服务安装
-
-### systemd（Linux）
-
-```bash
-# 1. 安装可执行文件
-sudo install -m 755 sdunetd /usr/local/bin/sdunetd
-
-# 2. 创建配置目录和文件
-sudo mkdir -p /etc/sdunetd
-sudo cp config.json /etc/sdunetd/config.json
-
-# 3. 创建 service 文件
-sudo tee /etc/systemd/system/sdunetd.service > /dev/null <<'EOF'
-[Unit]
-Description=SRUN3000 Portal Authentication Daemon
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-PrivateTmp=true
-ExecStart=/usr/local/bin/sdunetd -c /etc/sdunetd/config.json -m
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-# 4. 启用并启动
-sudo systemctl daemon-reload
-sudo systemctl enable --now sdunetd
-sudo systemctl status sdunetd
-```
-
-### OpenWRT
-
-```bash
-# 1. 上传可执行文件（根据 /proc/cpuinfo 选择对应架构）
-scp sdunetd root@192.168.1.1:/usr/local/bin/sdunetd
-ssh root@192.168.1.1 'chmod +x /usr/local/bin/sdunetd'
-
-# 2. 上传配置文件
-scp config.json root@192.168.1.1:/etc/sdunetd.json
-
-# 3. 创建 init 脚本
-ssh root@192.168.1.1 'cat > /etc/init.d/sdunetd' <<'EOF'
-#!/bin/sh /etc/rc.common
-START=60
-
-start() {
-  (/usr/local/bin/sdunetd -c /etc/sdunetd.json -m -v 2>&1 | logger -t sdunetd) &
-}
-
-stop() {
-  killall sdunetd
-}
-EOF
-
-ssh root@192.168.1.1 'chmod +x /etc/init.d/sdunetd && /etc/init.d/sdunetd enable && /etc/init.d/sdunetd start'
 ```
 
 ---
@@ -228,8 +157,6 @@ cross build --release --target aarch64-unknown-linux-musl
 | musl 静态构建 | ✓ | ✓ |
 | Windows | ✓ | ✓ |
 | macOS | ✓ | ✓ |
-| systemd 支持 | ✓ | ✓ |
-| OpenWRT 支持 | ✓ | ✓ |
 | eduroam 脚本 | — | ✓ |
 
 ---
