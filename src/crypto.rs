@@ -19,7 +19,7 @@ const CUSTOM_B64_ALPHA: &[u8] = b"LVoJPiCN2R8G90yg+hmFHuacZ1OWMnrsSTXkYpUq/3dlbf
 /// 将字节串按小端序打包成 u32 数组。
 /// `include_len = true` 时在末尾追加原始字节长度（与 JS `s(a, true)` 一致）。
 fn bytes_to_u32_array(data: &[u8], include_len: bool) -> Vec<u32> {
-    let num_words = (data.len() + 3) / 4;
+    let num_words = data.len().div_ceil(4);
     let mut v = vec![0u32; num_words];
     for (i, &b) in data.iter().enumerate() {
         v[i >> 2] |= (b as u32) << ((i & 3) * 8);
@@ -48,7 +48,7 @@ fn u32_array_to_bytes(v: &[u32]) -> Vec<u8> {
 ///
 /// `v` 已包含长度字段（由 `bytes_to_u32_array(..., true)` 生成）。
 /// `k` 为密钥 u32 数组，不足 4 个元素时补 0。
-fn xxtea_encrypt(v: &mut Vec<u32>, k: &[u32]) {
+fn xxtea_encrypt(v: &mut [u32], k: &[u32]) {
     let n = v.len() as i64 - 1;
     if n < 1 {
         return;
@@ -93,7 +93,7 @@ fn xxtea_encrypt(v: &mut Vec<u32>, k: &[u32]) {
 
 /// 使用 SRUN3000 专用字母表进行 Base64 编码（填充字符 `=`）。
 fn custom_base64_encode(data: &[u8]) -> String {
-    let mut out = String::with_capacity((data.len() + 2) / 3 * 4);
+    let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
     let n = data.len();
 
     for i in (0..n).step_by(3) {

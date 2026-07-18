@@ -45,7 +45,7 @@ pub struct Control {
     pub online_detection_method: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Settings {
     pub account: Account,
     pub network: Network,
@@ -100,16 +100,6 @@ impl Default for Control {
             loop_interval_sec: 60,
             logout_when_exit: false,
             online_detection_method: DETECTION_METHOD_AUTH.to_owned(),
-        }
-    }
-}
-
-impl Default for Settings {
-    fn default() -> Self {
-        Self {
-            account: Account::default(),
-            network: Network::default(),
-            control: Control::default(),
         }
     }
 }
