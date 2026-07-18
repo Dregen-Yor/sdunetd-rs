@@ -73,8 +73,13 @@ impl AuthManager {
         let data_info = compute_data_info(&self.username, password, &self.client_ip, &challenge);
         // md5_hex = 去掉 {MD5} 前缀后的 hex 字符串
         let md5_hex = &password_md5[5..]; // skip "{MD5}"
-        let checksum =
-            compute_checksum(&self.username, &self.client_ip, &challenge, &data_info, md5_hex);
+        let checksum = compute_checksum(
+            &self.username,
+            &self.client_ip,
+            &challenge,
+            &data_info,
+            md5_hex,
+        );
 
         debug!("password_md5: {}", password_md5);
         debug!("data_info: {}", data_info);
@@ -167,7 +172,10 @@ impl ManagerBase {
             .map(|s| s == "ok")
             .unwrap_or(false);
 
-        Ok(UserInfo { client_ip, logged_in })
+        Ok(UserInfo {
+            client_ip,
+            logged_in,
+        })
     }
 
     async fn json_query(
@@ -195,10 +203,7 @@ impl ManagerBase {
             bail!("HTTP 错误: {}", resp.status());
         }
 
-        let body = resp
-            .text()
-            .await
-            .context("读取响应体失败")?;
+        let body = resp.text().await.context("读取响应体失败")?;
 
         // 剥离 JSONP 包装：jQuery({...})
         let json_str = if body.starts_with(CALLBACK) {

@@ -18,12 +18,7 @@ async fn detect_with_auth(manager: &AuthManager) -> Result<bool> {
 
 /// 使用 Microsoft 连通性测试检测是否在线
 async fn detect_with_ms(client: &reqwest::Client) -> Result<bool> {
-    let body = client
-        .get(MS_CONNECT_URL)
-        .send()
-        .await?
-        .text()
-        .await?;
+    let body = client.get(MS_CONNECT_URL).send().await?.text().await?;
     Ok(body.trim() == MS_CONNECT_EXPECTED)
 }
 

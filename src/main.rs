@@ -118,7 +118,10 @@ async fn main() {
 }
 
 async fn run_daemon_mode(settings: &Settings) -> anyhow::Result<()> {
-    info!("守护进程模式，心跳间隔 {} 秒", settings.control.loop_interval_sec);
+    info!(
+        "守护进程模式，心跳间隔 {} 秒",
+        settings.control.loop_interval_sec
+    );
 
     let (tx, rx) = tokio::sync::watch::channel(false);
 

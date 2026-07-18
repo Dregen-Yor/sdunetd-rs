@@ -53,11 +53,21 @@ pub struct Settings {
 }
 
 // serde default helpers
-fn default_timeout() -> u32 { 3 }
-fn default_retry_count() -> u32 { 3 }
-fn default_retry_interval() -> u32 { 1 }
-fn default_loop_interval() -> u32 { 60 }
-fn default_detection_method() -> String { DETECTION_METHOD_AUTH.to_owned() }
+fn default_timeout() -> u32 {
+    3
+}
+fn default_retry_count() -> u32 {
+    3
+}
+fn default_retry_interval() -> u32 {
+    1
+}
+fn default_loop_interval() -> u32 {
+    60
+}
+fn default_detection_method() -> String {
+    DETECTION_METHOD_AUTH.to_owned()
+}
 
 impl Default for Account {
     fn default() -> Self {
@@ -108,8 +118,8 @@ impl Settings {
     pub fn load(path: &Path) -> Result<Self> {
         let content = std::fs::read_to_string(path)
             .with_context(|| format!("无法读取配置文件: {}", path.display()))?;
-        let settings: Settings = serde_json::from_str(&content)
-            .with_context(|| "配置文件 JSON 解析失败")?;
+        let settings: Settings =
+            serde_json::from_str(&content).with_context(|| "配置文件 JSON 解析失败")?;
         Ok(settings)
     }
 

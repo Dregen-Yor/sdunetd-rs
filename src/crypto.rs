@@ -12,8 +12,7 @@ use sha1::{Digest, Sha1};
 type HmacMd5 = Hmac<Md5>;
 
 const DELTA: u32 = 0x9E3779B9; // 0x86014019 | 0x183639A0
-const CUSTOM_B64_ALPHA: &[u8] =
-    b"LVoJPiCN2R8G90yg+hmFHuacZ1OWMnrsSTXkYpUq/3dlbfKwv6xztjI7DeBE45QA";
+const CUSTOM_B64_ALPHA: &[u8] = b"LVoJPiCN2R8G90yg+hmFHuacZ1OWMnrsSTXkYpUq/3dlbfKwv6xztjI7DeBE45QA";
 
 // ── 内部工具 ────────────────────────────────────────────────────────────────
 
@@ -129,8 +128,7 @@ fn custom_base64_encode(data: &[u8]) -> String {
 /// 对应 JS：`new Hashes.MD5().hex_hmac(token, undefined)`
 /// 即 HMAC-MD5(key=token, data="")，与 password 无关。
 pub fn compute_password_md5(token: &str) -> String {
-    let mut mac = HmacMd5::new_from_slice(token.as_bytes())
-        .expect("HMAC 接受任意长度密钥");
+    let mut mac = HmacMd5::new_from_slice(token.as_bytes()).expect("HMAC 接受任意长度密钥");
     mac.update(b""); // data 为空字符串（JS undefined → ""）
     let result = mac.finalize().into_bytes();
     format!("{{MD5}}{}", hex::encode(result))
