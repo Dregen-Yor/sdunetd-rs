@@ -2,8 +2,8 @@
 
 SRUN3000 门户认证守护进程的 Rust 重写版，适用于山东大学及使用相同认证系统的院校。
 
-[![CI](https://github.com/Dregen_Yor/sdunetd-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/Dregen_Yor/sdunetd-rs/actions/workflows/ci.yml)
-[![Release](https://github.com/Dregen_Yor/sdunetd-rs/actions/workflows/release.yml/badge.svg)](https://github.com/Dregen_Yor/sdunetd-rs/releases/latest)
+[![CI](https://github.com/Dregen-Yor/sdunetd-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/Dregen-Yor/sdunetd-rs/actions/workflows/ci.yml)
+[![Release](https://github.com/Dregen-Yor/sdunetd-rs/actions/workflows/release.yml/badge.svg)](https://github.com/Dregen-Yor/sdunetd-rs/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > 基于 [SadPencil/sdunetd](https://github.com/SadPencil/sdunetd)（Go 版本）重写，加密算法完全原生实现，无需内嵌 JS 引擎。
@@ -130,7 +130,7 @@ Linux 压缩包内附带 `connect-eduroam.sh`，依赖 `nmcli`（NetworkManager�
 需要 Rust 1.75+：
 
 ```bash
-git clone https://github.com/Dregen_Yor/sdunetd-rs
+git clone https://github.com/Dregen-Yor/sdunetd-rs
 cd sdunetd-rs
 cargo build --release
 # 产物路径：target/release/sdunetd
